@@ -9,8 +9,8 @@ use App\Models\Devices;
 class device_histories extends Model
 {
     use HasFactory;
-  public function device()
+   public function device()
     {
-        return $this->hasMany(Devices::class, 'device_id'); 
+        return $this->belongsTo(Devices::class, 'device_id');
     }
 }

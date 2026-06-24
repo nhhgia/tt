@@ -9,12 +9,15 @@ use App\Models\classroom as room;
 class devices extends Controller
 {
    function index(Request $request){
+      $name = room::find($request->classroom_id);
+      
     $query = Device::with('classroom','category');
          if ($request->filled('classroom_id')) {      
             $query->where('classroom_id', $request->classroom_id);
         }
         $de = $query->get();
-      return view('devices', compact('de'));}
+      return view('devices', compact('de', 'name'));}
+
    function show($id){
       $data = Device::with('history','category')->findOrFail($id);
        return response()->json([

@@ -15,6 +15,6 @@ class classroom extends Model
 
     public function devices()
     {
-        return $this->hasMany(devices::class, 'id'); 
+        return $this->hasMany(devices::class, 'classroom_id'); 
     }
 }

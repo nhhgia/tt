@@ -8,7 +8,7 @@ use App\Models\classroom as room;
 class classroom extends Controller
 {
     function index(Request $request){
-         $query = room::with('facility');
+         $query = room::with('facility')->withCount('devices');
          if ($request->filled('school_id')) {      
           $query->where('school_id', $request->school_id);
         }

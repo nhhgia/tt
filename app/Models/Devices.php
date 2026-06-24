@@ -18,7 +18,7 @@ class Devices extends Model
     return $this->belongsTo(category::class, 'category_id');
     }
     public function history() {
-   return $this->hasMany(device_histories::class, 'device_id', 'id');
+   return $this->hasMany(device_histories::class, 'device_id');
     }
 
 }
