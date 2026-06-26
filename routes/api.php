@@ -13,7 +13,7 @@ use App\Http\Controllers\devices;
 | be assigned to the "api" middleware group. Make something great!
 |
 */
-Route::get('/detail/{id}', [devices::class, 'show'])->name('device.show');
+Route::get('/detail/{id}', [devices::class, 'apiShow'])->name('device.api');
 Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
 });

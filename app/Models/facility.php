@@ -15,4 +15,9 @@ class facility extends Model
     {
         return $this->hasMany(classroom::class, 'school_id'); 
     }
+     
+     public function branch()
+    {
+        return $this->belongsTo(branch::class, 'branch_id'); 
+    }
 }

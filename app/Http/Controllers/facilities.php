@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 use App\Models\facility;
+use App\Models\branch;
 
 use Illuminate\Http\Request;
 
@@ -13,6 +14,12 @@ class facilities extends Controller
             $query->where('branch_id', $request->branch_id);
         }
         $facy = $query->get(); 
-      return view('facilities', compact('facy'));
+        
+        $currentBranch = null;
+        if ($request->filled('branch_id')) {
+            $currentBranch = branch::find($request->branch_id);
+        }
+        
+      return view('facilities', compact('facy', 'currentBranch'));
     }
 }
