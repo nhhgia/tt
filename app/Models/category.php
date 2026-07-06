@@ -9,4 +9,8 @@ class category extends Model
 {
     use HasFactory;
     protected $table = 'categories';
+     public function devices()
+    {
+        return $this->hasMany(devices::class, 'category_id'); 
+    }
 }
